@@ -26,7 +26,12 @@ public class Lecture_20 {
         for (int i = 0; i < board.length; i++) {
             String row = "";
             for (int j = 0; j < board.length; j++) {
-                row += board[i][j];
+                if(board[i][j] == 'Q') {
+                    row += 'Q';
+                }
+                else {
+                    row += '.';
+                }
             }
             newBoard.add(row);
         }
@@ -106,8 +111,6 @@ public class Lecture_20 {
                 board[i][col] = 'Q';
                 helperQueen(board, allBoards, col + 1);
                 board[i][col] = '.';
-            } else {
-                board[i][col] = '.';
             }
         }
     }
@@ -115,11 +118,6 @@ public class Lecture_20 {
     public static List<List<String>> nQueen(int n) {
         List<List<String>> allBoards = new ArrayList<>();
         char[][] board = new char[n][n];
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                board[i][j] = '.';
-            }
-        }
 
         helperQueen(board, allBoards, 0);
         return allBoards;
@@ -129,6 +127,6 @@ public class Lecture_20 {
 
         backtracking("ABC", "");
 
-        System.out.println(nQueen(5));
+        System.out.println(nQueen(4));
     }
 }
